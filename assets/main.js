@@ -1,3 +1,4 @@
+const t = window.PortfolioLanguage.t;
 const body = document.body;
 const nav = document.querySelector('.topbar nav');
 const themeButton = document.querySelector('.theme');
@@ -39,14 +40,16 @@ const detailCards = document.querySelectorAll('.info-card, .experience-card, .pr
 detailCards.forEach(card => {
   card.tabIndex = 0;
   card.setAttribute('role', 'button');
-  card.setAttribute('aria-label', `Open details for ${card.querySelector('h3')?.textContent || 'this item'}`);
+  const updateCardLabel = () => card.setAttribute('aria-label', t('Open details for ', 'Details öffnen: ') + (card.querySelector('h3')?.textContent || t('this item','dieser Eintrag')));
+  updateCardLabel();
+  window.addEventListener('portfolio-language-change', updateCardLabel);
   const open = () => {
-    dialogContent.innerHTML = `<p class="dialog-label">SELECTED DETAIL</p>${card.innerHTML}`;
+    dialogContent.innerHTML = `<p class="dialog-label">${t('SELECTED DETAIL','AUSGEWÄHLTES DETAIL')}</p>${card.innerHTML}`;
     const detailImage = dialogContent.querySelector('img');
     if (detailImage) {
       detailImage.loading = 'eager';
-      detailImage.title = 'Click to open the full-resolution image';
-      detailImage.setAttribute('aria-label', 'Open full-resolution image');
+      detailImage.title = t('Click to open the full-resolution image','Klicken, um das Bild in voller Auflösung zu öffnen');
+      detailImage.setAttribute('aria-label', t('Open full-resolution image','Bild in voller Auflösung öffnen'));
       detailImage.tabIndex = 0;
       const openFullImage = () => window.open(detailImage.currentSrc || detailImage.src, '_blank', 'noopener,noreferrer');
       detailImage.addEventListener('click', openFullImage);
